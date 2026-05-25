@@ -1,0 +1,49 @@
+<div class="dashboard-page">
+  <div class="dashboard-header">
+    <div>
+      <h1>Dashboard</h1>
+      <p>Users fetched from JSONPlaceholder API.</p>
+    </div>
+    <button type="button" (click)="logout()">Logout</button>
+  </div>
+
+  <div class="search-row">
+    <label>
+      Search by username or ID
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        (ngModelChange)="searchChanged()"
+        placeholder="Search username or user ID"
+      />
+    </label>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">Loading users...</div>
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <div *ngIf="!isLoading && !error">
+    <table class="user-table" *ngIf="filteredUsers.length; else emptyState">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>City</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of filteredUsers">
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.phone }}</td>
+          <td>{{ user.address.city }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #emptyState>
+      <div class="empty-state">No users match your search.</div>
+    </ng-template>
+  </div>
+</div>

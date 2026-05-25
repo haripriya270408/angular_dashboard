@@ -1,0 +1,33 @@
+<div class="login-page">
+  <div class="login-card">
+    <h1>Login</h1>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <label>
+        Name
+        <input type="text" formControlName="name" placeholder="Enter your name" />
+      </label>
+      <div class="error" *ngIf="loginForm.controls.name.touched && loginForm.controls.name.invalid">
+        Name is required.
+      </div>
+
+      <label>
+        Email
+        <input type="email" formControlName="email" placeholder="Enter your email" />
+      </label>
+      <div class="error" *ngIf="loginForm.controls.email.touched && loginForm.controls.email.invalid">
+        <span *ngIf="loginForm.controls.email.errors?.['required']">Email is required.</span>
+        <span *ngIf="loginForm.controls.email.errors?.['email']">Enter a valid email.</span>
+      </div>
+
+      <label>
+        Password
+        <input type="password" formControlName="password" placeholder="Enter your password" />
+      </label>
+      <div class="error" *ngIf="loginForm.controls.password.touched && loginForm.controls.password.invalid">
+        Password is required.
+      </div>
+
+      <button type="submit" [disabled]="loginForm.invalid">Login</button>
+    </form>
+  </div>
+</div>
